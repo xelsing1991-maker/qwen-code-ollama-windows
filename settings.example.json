@@ -1,0 +1,60 @@
+{
+  "env": {
+    "OLLAMA_API_KEY": "ollama"
+  },
+  "security": {
+    "auth": {
+      "selectedType": "openai"
+    }
+  },
+  "model": {
+    "name": "mimo-v2.6-qwen-code:64k",
+    "baseUrl": "http://127.0.0.1:11434/v1"
+  },
+  "context": {
+    "autoCompactThreshold": 0.85
+  },
+  "compactionModel": "openai:qwen3.5-64k:latest",
+  "modelProviders": {
+    "openai": [
+      {
+        "id": "mimo-v2.6-qwen-code:64k",
+        "name": "MiMo v2.6 9B Q4_K_M (64K)",
+        "baseUrl": "http://127.0.0.1:11434/v1",
+        "envKey": "OLLAMA_API_KEY",
+        "generationConfig": {
+          "contextWindowSize": 65536,
+          "timeout": 600000,
+          "streamIdleTimeoutMs": 600000,
+          "maxRetries": 1,
+          "samplingParams": {
+            "temperature": 0.3,
+            "max_tokens": 8192
+          },
+          "extra_body": {
+            "reasoning_effort": "none"
+          }
+        }
+      },
+      {
+        "id": "qwen3.5-64k:latest",
+        "name": "Qwen 3.5 9B (64K)",
+        "baseUrl": "http://127.0.0.1:11434/v1",
+        "envKey": "OLLAMA_API_KEY",
+        "generationConfig": {
+          "contextWindowSize": 65536,
+          "timeout": 600000,
+          "streamIdleTimeoutMs": 600000,
+          "maxRetries": 1,
+          "samplingParams": {
+            "temperature": 0.2,
+            "max_tokens": 4096
+          },
+          "extra_body": {
+            "reasoning_effort": "none"
+          }
+        }
+      }
+    ]
+  }
+}
